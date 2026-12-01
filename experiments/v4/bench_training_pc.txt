@@ -1,0 +1,43 @@
+PS C:\Users\pedro\Documents\Capstone PIA\Training> C:\insp\venv\Scripts\python.exe train_v2.py bench --deploy work_v4\deploy_v4 --images dataset\raw\M-FS-2
+
+CPU threads available: 12   onnxruntime 1.32.0   input 480x352
+per view: read JPEG 10 ms (not needed with live camera frames), crop+resize 7 ms, colour check 22 ms
+threads  1: model    52 ms per view (one at a time),    543 ms for all 8 at once
+threads  2: model    34 ms per view (one at a time),    328 ms for all 8 at once
+threads  4: model    20 ms per view (one at a time),    258 ms for all 8 at once
+threads  6: model    18 ms per view (one at a time),    245 ms for all 8 at once
+threads 12: model    19 ms per view (one at a time),    289 ms for all 8 at once
+complete inspection (8 views, model + colour + defect boxes): 580 ms; drawing boxes 2.1 ms per view; defect maps included
+
+Best: 6 threads -> about 46 ms of computing per view (+10 ms if reading JPEG files).
+Processing each view while the plate turns to the next position hides almost all of it: the result is ready ~46 ms after the last photo. All 8 views at the end: ~0.4 s.
+
+Finished in 0.1 min
+PS C:\Users\pedro\Documents\Capstone PIA\Training> C:\insp\venv\Scripts\python.exe train_v2.py bench --deploy work_v4\deploy_v4 --images dataset\raw\T-BX-2
+
+CPU threads available: 12   onnxruntime 1.32.0   input 480x352
+per view: read JPEG 13 ms (not needed with live camera frames), crop+resize 6 ms, colour check 24 ms
+threads  1: model    49 ms per view (one at a time),    548 ms for all 8 at once
+threads  2: model    30 ms per view (one at a time),    325 ms for all 8 at once
+threads  4: model    21 ms per view (one at a time),    263 ms for all 8 at once
+threads  6: model    18 ms per view (one at a time),    247 ms for all 8 at once
+threads 12: model    19 ms per view (one at a time),    261 ms for all 8 at once
+complete inspection (8 views, model + colour + defect boxes): 560 ms; drawing boxes 1.7 ms per view; defect maps included
+
+Best: 6 threads -> about 48 ms of computing per view (+13 ms if reading JPEG files).
+Processing each view while the plate turns to the next position hides almost all of it: the result is ready ~48 ms after the last photo. All 8 views at the end: ~0.4 s.
+
+Finished in 0.1 min
+PS C:\Users\pedro\Documents\Capstone PIA\Training> C:\insp\venv\Scripts\python.exe train_v2.py bench --deploy work_v4\deploy_v4 --images dataset\raw\B-NP-2
+
+CPU threads available: 12   onnxruntime 1.32.0   input 480x352
+per view: read JPEG 9 ms (not needed with live camera frames), crop+resize 6 ms, colour check 19 ms
+threads  1: model    50 ms per view (one at a time),    494 ms for all 8 at once
+threads  2: model    29 ms per view (one at a time),    324 ms for all 8 at once
+threads  4: model    20 ms per view (one at a time),    264 ms for all 8 at once
+threads  6: model    17 ms per view (one at a time),    244 ms for all 8 at once
+threads 12: model    18 ms per view (one at a time),    255 ms for all 8 at once
+complete inspection (8 views, model + colour + defect boxes): 525 ms; drawing boxes 1.8 ms per view; defect maps included
+
+Best: 6 threads -> about 42 ms of computing per view (+9 ms if reading JPEG files).
+Processing each view while the plate turns to the next position hides almost all of it: the result is ready ~42 ms after the last photo. All 8 views at the end: ~0.3 s.

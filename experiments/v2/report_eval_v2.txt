@@ -1,0 +1,58 @@
+model: work_v2d\deploy_v2\inspection_v2.onnx
+data: dataset
+hold-out backgrounds: ['X']
+
+===== TEST - ALL test images: 110 inspections =====
+fully correct (shape + colour) 110/110 (100%)
+shape correct                  110/110 (100%)    single views: 98%
+good/defective right           110/110 (100%)
+wrong colour: caught 27/27, false alarms 0/83
+PIECE TYPE (cobot)             110/110 correct, lowest piece confidence 75.5% (B-WC-1|s02|C), below the 90% safety gate: 18
+  wrong-colour pieces: piece type 27/27 correct, lowest piece confidence 75.5% (B-WC-1|s02|C)
+  single views with the wrong piece type: 0/880
+fully correct by condition:  C/default: 35/35   C/off: 7/7   P/off: 30/30   P/on: 38/38
+shape confusion (rows = truth, columns = predicted):
+         B-DC  B-NP  B-OK  B-SW  M-BS  M-FS  M-NS  M-OK  T-BX  T-DW  T-OK  T-WS
+  B-DC      9     0     0     0     0     0     0     0     0     0     0     0
+  B-NP      0     9     0     0     0     0     0     0     0     0     0     0
+  B-OK      0     0    21     0     0     0     0     0     0     0     0     0
+  B-SW      0     0     0     9     0     0     0     0     0     0     0     0
+  M-BS      0     0     0     0     9     0     0     0     0     0     0     0
+  M-FS      0     0     0     0     0     9     0     0     0     0     0     0
+  M-NS      0     0     0     0     0     0     9     0     0     0     0     0
+  M-OK      0     0     0     0     0     0     0    21     0     0     0     0
+  T-BX      0     0     0     0     0     0     0     0     2     0     0     0
+  T-DW      0     0     0     0     0     0     0     0     0     3     0     0
+  T-OK      0     0     0     0     0     0     0     0     0     0     6     0
+  T-WS      0     0     0     0     0     0     0     0     0     0     0     3
+
+WRONG inspections: 0  (none)
+PIECE TYPE wrong or below the 90% gate: 18
+  PIECE     B-WC-1|s01|C           default truth base   -> predicted base  (piece 78.3%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s02|C           default truth base   -> predicted base  (piece 75.5%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s03|C           default truth base   -> predicted base  (piece 76.9%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s04|C           off     truth base   -> predicted base  (piece 76.5%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s05|C           off     truth base   -> predicted base  (piece 79.5%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s06|C           off     truth base   -> predicted base  (piece 78.5%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s07|P           off     truth base   -> predicted base  (piece 87.9%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s08|P           off     truth base   -> predicted base  (piece 86.2%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s09|P           off     truth base   -> predicted base  (piece 87.5%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s10|P           on      truth base   -> predicted base  (piece 83.7%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s11|P           on      truth base   -> predicted base  (piece 83.8%, 0/8 views wrong piece)
+  PIECE     B-WC-1|s12|P           on      truth base   -> predicted base  (piece 83.6%, 0/8 views wrong piece)
+  PIECE     M-BS-2|s07|P           on      truth middle -> predicted middle  (piece 89.4%, 0/8 views wrong piece)
+  PIECE     M-BS-2|s08|P           on      truth middle -> predicted middle  (piece 89.1%, 0/8 views wrong piece)
+  PIECE     M-BS-2|s09|P           on      truth middle -> predicted middle  (piece 88.1%, 0/8 views wrong piece)
+  PIECE     M-WC-1|s10|P           on      truth middle -> predicted middle  (piece 89.6%, 0/8 views wrong piece)
+  PIECE     T-WC-1|s03|P           on      truth top    -> predicted top  (piece 85.9%, 0/8 views wrong piece)
+  PIECE     T-WS-2|s01|C           default truth top    -> predicted top  (piece 88.3%, 0/8 views wrong piece)
+Correct but UNCERTAIN (variant confidence < 60%): 9
+  UNCERTAIN B-WC-1|s01|C           default truth B-WC  -> predicted B-OK + wrong colour  (variant 50%, piece 78%, 2/8 views wrong)
+  UNCERTAIN B-WC-1|s02|C           default truth B-WC  -> predicted B-OK + wrong colour  (variant 45%, piece 76%, 1/8 views wrong)
+  UNCERTAIN B-WC-1|s03|C           default truth B-WC  -> predicted B-OK + wrong colour  (variant 50%, piece 77%, 3/8 views wrong)
+  UNCERTAIN B-WC-1|s04|C           off     truth B-WC  -> predicted B-OK + wrong colour  (variant 52%, piece 77%, 2/8 views wrong)
+  UNCERTAIN B-WC-1|s05|C           off     truth B-WC  -> predicted B-OK + wrong colour  (variant 54%, piece 80%, 2/8 views wrong)
+  UNCERTAIN B-WC-1|s06|C           off     truth B-WC  -> predicted B-OK + wrong colour  (variant 55%, piece 79%, 1/8 views wrong)
+  UNCERTAIN B-WC-1|s10|P           on      truth B-WC  -> predicted B-OK + wrong colour  (variant 59%, piece 84%, 1/8 views wrong)
+  UNCERTAIN B-WC-1|s11|P           on      truth B-WC  -> predicted B-OK + wrong colour  (variant 56%, piece 84%, 1/8 views wrong)
+  UNCERTAIN B-WC-1|s12|P           on      truth B-WC  -> predicted B-OK + wrong colour  (variant 49%, piece 84%, 3/8 views wrong)

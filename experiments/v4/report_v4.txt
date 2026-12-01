@@ -1,0 +1,52 @@
+shape classes: ['B-DC', 'B-NP', 'B-OK', 'B-SW', 'M-BS', 'M-FS', 'M-NS', 'M-OK', 'NP', 'T-BX', 'T-DW', 'T-OK', 'T-WS']
+crop region: [336, 163, 1251, 917]
+input size: (480, 352)
+best epoch: 13
+hold-out backgrounds: -
+colour thresholds: {'top': 0.3867, 'middle': 0.4175, 'base': 0.25}
+colour check top   : 35 training inspections, 99th pct score 0.258 -> threshold 0.387; least typical sessions: T-DW-1|s04|G 0.26, T-OK-1|s04|G 0.26, T-WS-1|s05|G 0.24, T-DW-1|s01|C 0.20
+colour check middle: 71 training inspections, 99th pct score 0.278 -> threshold 0.417; least typical sessions: M-OK-3|s10|X 0.63, M-NS-1|s12|B 0.13, M-NS-1|s11|G 0.13, M-FS-1|s07|P 0.13
+colour check base  : 71 training inspections, 99th pct score 0.067 -> threshold 0.250; least typical sessions: B-OK-2|s06|P 0.07, B-OK-2|s05|P 0.07, B-SW-1|s09|P 0.06, B-OK-2|s04|P 0.06
+
+===== VALIDATION (training pieces, unseen sessions): 33 inspections =====
+fully correct (shape + colour) 33/33 (100%)
+shape correct                  33/33 (100%)    single views: 100%
+good/defective right           33/33 (100%)
+wrong colour: caught 7/7, false alarms 0/26
+PIECE TYPE (cobot)             33/33 correct, lowest piece confidence 86.1% (NP|s01|B), below the 90% safety gate: 2
+  wrong-colour pieces: piece type 7/7 correct, lowest piece confidence 93.8% (B-WC-1|s12|P)
+  single views with the wrong piece type: 0/264
+fully correct by condition:  B/default: 6/6   C/default: 5/5   C/off: 2/2   G/default: 6/6   P/off: 7/7   P/on: 5/5   X/on: 2/2
+
+===== TEST - ALL test images (test pieces + hold-out backgrounds): 98 inspections =====
+fully correct (shape + colour) 95/98 (97%)
+shape correct                  98/98 (100%)    single views: 100%
+good/defective right           97/98 (99%)
+wrong colour: caught 3/3, false alarms 3/95
+PIECE TYPE (cobot)             98/98 correct, lowest piece confidence 87.4% (T-DW-2|s05|X), below the 90% safety gate: 2
+  wrong-colour pieces: piece type 3/3 correct, lowest piece confidence 94.0% (B-WC-2|s02|X)
+  single views with the wrong piece type: 0/784
+fully correct by condition:  C/default: 28/28   P/off: 27/27   P/on: 28/28   X/default: 2/2   X/on: 10/13
+shape confusion (rows = truth, columns = predicted):
+         B-DC  B-NP  B-OK  B-SW  M-BS  M-FS  M-NS  M-OK  T-BX  T-DW  T-OK  T-WS
+  B-DC     10     0     0     0     0     0     0     0     0     0     0     0
+  B-NP      0    10     0     0     0     0     0     0     0     0     0     0
+  B-OK      0     0    11     0     0     0     0     0     0     0     0     0
+  B-SW      0     0     0    10     0     0     0     0     0     0     0     0
+  M-BS      0     0     0     0    10     0     0     0     0     0     0     0
+  M-FS      0     0     0     0     0    10     0     0     0     0     0     0
+  M-NS      0     0     0     0     0     0    10     0     0     0     0     0
+  M-OK      0     0     0     0     0     0     0    11     0     0     0     0
+  T-BX      0     0     0     0     0     0     0     0     3     0     0     0
+  T-DW      0     0     0     0     0     0     0     0     0     4     0     0
+  T-OK      0     0     0     0     0     0     0     0     0     0     5     0
+  T-WS      0     0     0     0     0     0     0     0     0     0     0     4
+
+WRONG inspections: 3
+  WRONG     M-BS-2|s11|X           on      truth M-BS  -> predicted M-BS + wrong colour  (variant 92%, piece 94%, colour 0.42, 0/8 views wrong)
+  WRONG     M-NS-2|s11|X           on      truth M-NS  -> predicted M-NS + wrong colour  (variant 92%, piece 94%, colour 0.56, 0/8 views wrong)
+  WRONG     M-OK-4|s12|X           on      truth M-OK  -> predicted M-OK + wrong colour  (variant 95%, piece 96%, colour 0.47, 0/8 views wrong)
+PIECE TYPE wrong or below the 90% gate: 2
+  PIECE     T-DW-2|s02|P           off     truth top    -> predicted top  (piece 89.5%, 0/8 views wrong piece)
+  PIECE     T-DW-2|s05|X           on      truth top    -> predicted top  (piece 87.4%, 0/8 views wrong piece)
+Correct but UNCERTAIN (variant confidence < 60%): 0  (none)

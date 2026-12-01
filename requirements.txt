@@ -1,0 +1,7 @@
+# Runtime: inspection app + automated tests (Python 3.10 - 3.13, 64-bit)
+numpy>=1.24,<3
+opencv-python-headless>=4.8
+pillow>=10.0
+pyserial>=3.5
+onnxruntime>=1.16
+pytest>=8.0

@@ -1,0 +1,18 @@
+box model: work_boxes\run\weights\best.pt
+labels: labels_all
+
+===== VAL: 338 images  (incl. reading, 59 ms per image) =====
+class  boxes  found  recall  model boxes  precision  mean IoU
+B-OK      72     72    100%           72       100%      0.97
+B-NP      96     88     92%          101        87%      0.75
+B-SW      90     90    100%           96        94%      0.90
+B-DC      33     25     76%           45        56%      0.77
+M-OK      72     72    100%           72       100%      0.98
+M-NS      48     48    100%           48       100%      0.86
+M-FS      24     24    100%           24       100%      0.95
+M-BS      59     58     98%           62        94%      0.94
+T-OK      32     32    100%           32       100%      0.97
+T-WS       7      7    100%            7       100%      0.82
+T-DW       7      7    100%            7       100%      0.89
+T-BX       8      8    100%            8       100%      0.97
+ALL      548    531     97%          574        93%

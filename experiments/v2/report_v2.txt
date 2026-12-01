@@ -1,0 +1,40 @@
+shape classes: ['B-DC', 'B-NP', 'B-OK', 'B-SW', 'M-BS', 'M-FS', 'M-NS', 'M-OK', 'T-BX', 'T-DW', 'T-OK', 'T-WS']
+crop region: [325, 151, 1267, 929]
+input size: (480, 352)
+best epoch: 17
+hold-out backgrounds: ['X']
+colour thresholds: {'top': 0.2854, 'middle': 0.25, 'base': 0.25}
+
+===== VALIDATION (training pieces, unseen sessions): 15 inspections =====
+fully correct (shape + colour) 15/15 (100%)
+shape correct                  15/15 (100%)    single views: 100%
+good/defective right           15/15 (100%)
+wrong colour: caught 0/0, false alarms 0/15
+fully correct by condition:  C/default: 5/5   P/default: 1/1   P/off: 4/4   P/on: 5/5
+
+===== TEST - full pool (test pieces + hold-out backgrounds): 110 inspections =====
+fully correct (shape + colour) 110/110 (100%)
+shape correct                  110/110 (100%)    single views: 98%
+good/defective right           110/110 (100%)
+wrong colour: caught 27/27, false alarms 0/83
+fully correct by condition:  C/default: 35/35   C/off: 7/7   P/off: 30/30   P/on: 38/38
+shape confusion (rows = truth, columns = predicted):
+         B-DC  B-NP  B-OK  B-SW  M-BS  M-FS  M-NS  M-OK  T-BX  T-DW  T-OK  T-WS
+  B-DC      9     0     0     0     0     0     0     0     0     0     0     0
+  B-NP      0     9     0     0     0     0     0     0     0     0     0     0
+  B-OK      0     0    21     0     0     0     0     0     0     0     0     0
+  B-SW      0     0     0     9     0     0     0     0     0     0     0     0
+  M-BS      0     0     0     0     9     0     0     0     0     0     0     0
+  M-FS      0     0     0     0     0     9     0     0     0     0     0     0
+  M-NS      0     0     0     0     0     0     9     0     0     0     0     0
+  M-OK      0     0     0     0     0     0     0    21     0     0     0     0
+  T-BX      0     0     0     0     0     0     0     0     2     0     0     0
+  T-DW      0     0     0     0     0     0     0     0     0     3     0     0
+  T-OK      0     0     0     0     0     0     0     0     0     0     6     0
+  T-WS      0     0     0     0     0     0     0     0     0     0     0     3
+  9 correct but uncertain (<60%): B-WC-1|s01|C, B-WC-1|s02|C, B-WC-1|s03|C, B-WC-1|s04|C, B-WC-1|s05|C, B-WC-1|s06|C, B-WC-1|s10|P, B-WC-1|s11|P
+
+===== 5 random test subsets (50% of each variant, ~53 inspections each) =====
+fully correct   mean 100%  min 100%  max 100%
+shape correct   mean 100%  min 100%  max 100%
+good/defective  mean 100%  min 100%  max 100%

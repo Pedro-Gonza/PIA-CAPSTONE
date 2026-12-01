@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Inspection app runtime data (created on first start)
+inspection_app/config.json
+inspection_app/data/
+inspection_app/data_demo/
+inspection_app/data_sim/
+inspection_app/crash.log
+*.tmp
+
+# Training outputs and dataset (dataset lives on Kaggle)
+training/dataset/
+work_*/
+runs/
+*.npy
+yolov8n.pt
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,33 @@
+classes: ['B-OK', 'M-BS', 'M-FS', 'M-NS', 'M-OK', 'T-BX', 'T-DW', 'T-OK', 'T-WS']
+crop region: [320, 167, 1245, 913]
+input size: (480, 352)
+best epoch: 40
+
+===== VALIDATION: 8 inspections (sessions of 8 views) =====
+variant correct      8/8  (100%)
+piece type correct   8/8  (100%)
+good/defective right 8/8  (100%)
+confusion (rows = truth, columns = predicted):
+         B-OK  M-BS  M-FS  M-NS  M-OK
+  B-OK      2     0     0     0     0
+  M-BS      0     1     0     0     0
+  M-FS      0     0     1     0     0
+  M-NS      0     0     0     1     0
+  M-OK      0     0     0     0     3
+
+===== TEST (held-out pieces): 27 inspections (sessions of 8 views) =====
+variant correct      27/27  (100%)
+piece type correct   27/27  (100%)
+good/defective right 27/27  (100%)
+confusion (rows = truth, columns = predicted):
+         B-OK  M-FS  M-NS  M-OK  T-BX  T-DW  T-OK  T-WS
+  B-OK      4     0     0     0     0     0     0     0
+  M-FS      0     6     0     0     0     0     0     0
+  M-NS      0     0     3     0     0     0     0     0
+  M-OK      0     0     0     6     0     0     0     0
+  T-BX      0     0     0     0     2     0     0     0
+  T-DW      0     0     0     0     0     2     0     0
+  T-OK      0     0     0     0     0     0     2     0
+  T-WS      0     0     0     0     0     0     0     2
+
+NOTE: all images so far come from one background, and each piece type was shot in its own block with different auto camera settings. Treat these numbers as optimistic until the model is checked on new captures with locked camera settings.

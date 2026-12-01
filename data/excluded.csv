@@ -1,0 +1,129 @@
+file,part_id,piece,variant,copy,session,background,position,split,timestamp,exposure,focus,white_balance,gain,notes,reason
+raw/B-DC-2/B-DC-2_s10_bgX_p1.jpg,B-DC-2,base,B-DC,2,10,X,1,test,2026-11-26T19:06:21,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-DC-2/B-DC-2_s10_bgX_p2.jpg,B-DC-2,base,B-DC,2,10,X,2,test,2026-11-26T19:06:24,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-DC-2/B-DC-2_s10_bgX_p3.jpg,B-DC-2,base,B-DC,2,10,X,3,test,2026-11-26T19:06:26,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-DC-2/B-DC-2_s10_bgX_p4.jpg,B-DC-2,base,B-DC,2,10,X,4,test,2026-11-26T19:06:29,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-DC-2/B-DC-2_s10_bgX_p5.jpg,B-DC-2,base,B-DC,2,10,X,5,test,2026-11-26T19:06:31,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-DC-2/B-DC-2_s10_bgX_p6.jpg,B-DC-2,base,B-DC,2,10,X,6,test,2026-11-26T19:06:34,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-DC-2/B-DC-2_s10_bgX_p7.jpg,B-DC-2,base,B-DC,2,10,X,7,test,2026-11-26T19:06:37,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-DC-2/B-DC-2_s10_bgX_p8.jpg,B-DC-2,base,B-DC,2,10,X,8,test,2026-11-26T19:06:39,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p1.jpg,B-NP-2,base,B-NP,2,10,X,1,test,2026-11-26T19:02:38,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p2.jpg,B-NP-2,base,B-NP,2,10,X,2,test,2026-11-26T19:02:40,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p3.jpg,B-NP-2,base,B-NP,2,10,X,3,test,2026-11-26T19:02:43,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p4.jpg,B-NP-2,base,B-NP,2,10,X,4,test,2026-11-26T19:02:45,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p5.jpg,B-NP-2,base,B-NP,2,10,X,5,test,2026-11-26T19:02:48,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p6.jpg,B-NP-2,base,B-NP,2,10,X,6,test,2026-11-26T19:02:50,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p7.jpg,B-NP-2,base,B-NP,2,10,X,7,test,2026-11-26T19:02:53,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-NP-2/B-NP-2_s10_bgX_p8.jpg,B-NP-2,base,B-NP,2,10,X,8,test,2026-11-26T19:02:56,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p1.jpg,B-OK-4,base,B-OK,4,10,X,1,test,2026-11-26T19:01:16,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p2.jpg,B-OK-4,base,B-OK,4,10,X,2,test,2026-11-26T19:01:18,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p3.jpg,B-OK-4,base,B-OK,4,10,X,3,test,2026-11-26T19:01:21,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p4.jpg,B-OK-4,base,B-OK,4,10,X,4,test,2026-11-26T19:01:24,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p5.jpg,B-OK-4,base,B-OK,4,10,X,5,test,2026-11-26T19:01:26,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p6.jpg,B-OK-4,base,B-OK,4,10,X,6,test,2026-11-26T19:01:29,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p7.jpg,B-OK-4,base,B-OK,4,10,X,7,test,2026-11-26T19:01:31,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-OK-4/B-OK-4_s10_bgX_p8.jpg,B-OK-4,base,B-OK,4,10,X,8,test,2026-11-26T19:01:34,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p1.jpg,B-SW-2,base,B-SW,2,10,X,1,test,2026-11-26T19:04:34,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p2.jpg,B-SW-2,base,B-SW,2,10,X,2,test,2026-11-26T19:04:36,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p3.jpg,B-SW-2,base,B-SW,2,10,X,3,test,2026-11-26T19:04:39,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p4.jpg,B-SW-2,base,B-SW,2,10,X,4,test,2026-11-26T19:04:41,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p5.jpg,B-SW-2,base,B-SW,2,10,X,5,test,2026-11-26T19:04:44,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p6.jpg,B-SW-2,base,B-SW,2,10,X,6,test,2026-11-26T19:04:46,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p7.jpg,B-SW-2,base,B-SW,2,10,X,7,test,2026-11-26T19:04:49,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-SW-2/B-SW-2_s10_bgX_p8.jpg,B-SW-2,base,B-SW,2,10,X,8,test,2026-11-26T19:04:51,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p1.jpg,M-BS-2,middle,M-BS,2,10,X,1,test,2026-11-26T18:58:28,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p2.jpg,M-BS-2,middle,M-BS,2,10,X,2,test,2026-11-26T18:58:30,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p3.jpg,M-BS-2,middle,M-BS,2,10,X,3,test,2026-11-26T18:58:33,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p4.jpg,M-BS-2,middle,M-BS,2,10,X,4,test,2026-11-26T18:58:36,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p5.jpg,M-BS-2,middle,M-BS,2,10,X,5,test,2026-11-26T18:58:38,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p6.jpg,M-BS-2,middle,M-BS,2,10,X,6,test,2026-11-26T18:58:41,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p7.jpg,M-BS-2,middle,M-BS,2,10,X,7,test,2026-11-26T18:58:43,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-BS-2/M-BS-2_s10_bgX_p8.jpg,M-BS-2,middle,M-BS,2,10,X,8,test,2026-11-26T18:58:46,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p1.jpg,M-FS-2,middle,M-FS,2,10,X,1,test,2026-11-26T18:56:48,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p2.jpg,M-FS-2,middle,M-FS,2,10,X,2,test,2026-11-26T18:56:50,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p3.jpg,M-FS-2,middle,M-FS,2,10,X,3,test,2026-11-26T18:56:53,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p4.jpg,M-FS-2,middle,M-FS,2,10,X,4,test,2026-11-26T18:56:56,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p5.jpg,M-FS-2,middle,M-FS,2,10,X,5,test,2026-11-26T18:56:58,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p6.jpg,M-FS-2,middle,M-FS,2,10,X,6,test,2026-11-26T18:57:01,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p7.jpg,M-FS-2,middle,M-FS,2,10,X,7,test,2026-11-26T18:57:03,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-FS-2/M-FS-2_s10_bgX_p8.jpg,M-FS-2,middle,M-FS,2,10,X,8,test,2026-11-26T18:57:06,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p1.jpg,M-NS-2,middle,M-NS,2,10,X,1,test,2026-11-26T18:55:19,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p2.jpg,M-NS-2,middle,M-NS,2,10,X,2,test,2026-11-26T18:55:21,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p3.jpg,M-NS-2,middle,M-NS,2,10,X,3,test,2026-11-26T18:55:24,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p4.jpg,M-NS-2,middle,M-NS,2,10,X,4,test,2026-11-26T18:55:26,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p5.jpg,M-NS-2,middle,M-NS,2,10,X,5,test,2026-11-26T18:55:29,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p6.jpg,M-NS-2,middle,M-NS,2,10,X,6,test,2026-11-26T18:55:31,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p7.jpg,M-NS-2,middle,M-NS,2,10,X,7,test,2026-11-26T18:55:34,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-NS-2/M-NS-2_s10_bgX_p8.jpg,M-NS-2,middle,M-NS,2,10,X,8,test,2026-11-26T18:55:37,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p1.jpg,M-OK-4,middle,M-OK,4,10,X,1,test,2026-11-26T18:53:53,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p2.jpg,M-OK-4,middle,M-OK,4,10,X,2,test,2026-11-26T18:53:56,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p3.jpg,M-OK-4,middle,M-OK,4,10,X,3,test,2026-11-26T18:53:58,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p4.jpg,M-OK-4,middle,M-OK,4,10,X,4,test,2026-11-26T18:54:01,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p5.jpg,M-OK-4,middle,M-OK,4,10,X,5,test,2026-11-26T18:54:03,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p6.jpg,M-OK-4,middle,M-OK,4,10,X,6,test,2026-11-26T18:54:06,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p7.jpg,M-OK-4,middle,M-OK,4,10,X,7,test,2026-11-26T18:54:08,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-OK-4/M-OK-4_s10_bgX_p8.jpg,M-OK-4,middle,M-OK,4,10,X,8,test,2026-11-26T18:54:11,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p1.jpg,B-WC-2,base,B-WC,2,1,X,1,test,2026-11-26T20:54:25,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p2.jpg,B-WC-2,base,B-WC,2,1,X,2,test,2026-11-26T20:54:27,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p3.jpg,B-WC-2,base,B-WC,2,1,X,3,test,2026-11-26T20:54:30,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p4.jpg,B-WC-2,base,B-WC,2,1,X,4,test,2026-11-26T20:54:33,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p5.jpg,B-WC-2,base,B-WC,2,1,X,5,test,2026-11-26T20:54:35,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p6.jpg,B-WC-2,base,B-WC,2,1,X,6,test,2026-11-26T20:54:38,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p7.jpg,B-WC-2,base,B-WC,2,1,X,7,test,2026-11-26T20:54:40,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/B-WC-2/B-WC-2_s01_bgX_p8.jpg,B-WC-2,base,B-WC,2,1,X,8,test,2026-11-26T20:54:43,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p1.jpg,M-WC-2,middle,M-WC,2,1,X,1,test,2026-11-26T20:53:01,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p2.jpg,M-WC-2,middle,M-WC,2,1,X,2,test,2026-11-26T20:53:04,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p3.jpg,M-WC-2,middle,M-WC,2,1,X,3,test,2026-11-26T20:53:06,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p4.jpg,M-WC-2,middle,M-WC,2,1,X,4,test,2026-11-26T20:53:09,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p5.jpg,M-WC-2,middle,M-WC,2,1,X,5,test,2026-11-26T20:53:11,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p6.jpg,M-WC-2,middle,M-WC,2,1,X,6,test,2026-11-26T20:53:14,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p7.jpg,M-WC-2,middle,M-WC,2,1,X,7,test,2026-11-26T20:53:17,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/M-WC-2/M-WC-2_s01_bgX_p8.jpg,M-WC-2,middle,M-WC,2,1,X,8,test,2026-11-26T20:53:19,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p1.jpg,T-WC-2,top,T-WC,2,1,X,1,test,2026-11-26T20:51:17,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p2.jpg,T-WC-2,top,T-WC,2,1,X,2,test,2026-11-26T20:51:20,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p3.jpg,T-WC-2,top,T-WC,2,1,X,3,test,2026-11-26T20:51:22,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p4.jpg,T-WC-2,top,T-WC,2,1,X,4,test,2026-11-26T20:51:25,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p5.jpg,T-WC-2,top,T-WC,2,1,X,5,test,2026-11-26T20:51:27,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p6.jpg,T-WC-2,top,T-WC,2,1,X,6,test,2026-11-26T20:51:30,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p7.jpg,T-WC-2,top,T-WC,2,1,X,7,test,2026-11-26T20:51:32,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-WC-2/T-WC-2_s01_bgX_p8.jpg,T-WC-2,top,T-WC,2,1,X,8,test,2026-11-26T20:51:35,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p1.jpg,T-DW-2,top,T-DW,2,4,X,1,test,2026-11-26T18:42:09,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p2.jpg,T-DW-2,top,T-DW,2,4,X,2,test,2026-11-26T18:42:11,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p3.jpg,T-DW-2,top,T-DW,2,4,X,3,test,2026-11-26T18:42:14,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p4.jpg,T-DW-2,top,T-DW,2,4,X,4,test,2026-11-26T18:42:16,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p5.jpg,T-DW-2,top,T-DW,2,4,X,5,test,2026-11-26T18:42:19,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p6.jpg,T-DW-2,top,T-DW,2,4,X,6,test,2026-11-26T18:42:21,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p7.jpg,T-DW-2,top,T-DW,2,4,X,7,test,2026-11-26T18:42:24,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-DW-2/T-DW-2_s04_bgX_p8.jpg,T-DW-2,top,T-DW,2,4,X,8,test,2026-11-26T18:42:27,77,65,5200,0,no offset,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p1.jpg,T-OK-4,top,T-OK,4,4,X,1,test,2026-11-26T18:35:55,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p2.jpg,T-OK-4,top,T-OK,4,4,X,2,test,2026-11-26T18:35:58,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p3.jpg,T-OK-4,top,T-OK,4,4,X,3,test,2026-11-26T18:36:00,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p4.jpg,T-OK-4,top,T-OK,4,4,X,4,test,2026-11-26T18:36:03,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p5.jpg,T-OK-4,top,T-OK,4,4,X,5,test,2026-11-26T18:36:05,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p6.jpg,T-OK-4,top,T-OK,4,4,X,6,test,2026-11-26T18:36:08,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p7.jpg,T-OK-4,top,T-OK,4,4,X,7,test,2026-11-26T18:36:11,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/T-OK-4/T-OK-4_s04_bgX_p8.jpg,T-OK-4,top,T-OK,4,4,X,8,test,2026-11-26T18:36:13,77,65,5200,0,no offset | light off,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p1.jpg,NP,none,NP,1,7,X,1,test,2026-11-26T20:45:52,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p2.jpg,NP,none,NP,1,7,X,2,test,2026-11-26T20:45:54,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p3.jpg,NP,none,NP,1,7,X,3,test,2026-11-26T20:45:57,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p4.jpg,NP,none,NP,1,7,X,4,test,2026-11-26T20:45:59,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p5.jpg,NP,none,NP,1,7,X,5,test,2026-11-26T20:46:02,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p6.jpg,NP,none,NP,1,7,X,6,test,2026-11-26T20:46:04,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p7.jpg,NP,none,NP,1,7,X,7,test,2026-11-26T20:46:07,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/NP/NP_s07_bgX_p8.jpg,NP,none,NP,1,7,X,8,test,2026-11-26T20:46:09,77,65,5200,0,no offset | NO PIECE,unlit production line; light is now always on during capture
+raw/T-BX-2/T-BX-2_s04_bgX_p1.jpg,T-BX-2,top,T-BX,2,4,X,1,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-BX-2/T-BX-2_s04_bgX_p2.jpg,T-BX-2,top,T-BX,2,4,X,2,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-BX-2/T-BX-2_s04_bgX_p3.jpg,T-BX-2,top,T-BX,2,4,X,3,test,2026-11-26T23:42:29,77,65,5200,0,adopted,unlit production line
+raw/T-BX-2/T-BX-2_s04_bgX_p4.jpg,T-BX-2,top,T-BX,2,4,X,4,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-BX-2/T-BX-2_s04_bgX_p5.jpg,T-BX-2,top,T-BX,2,4,X,5,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-BX-2/T-BX-2_s04_bgX_p6.jpg,T-BX-2,top,T-BX,2,4,X,6,test,2026-11-26T23:42:29,77,65,5200,0,adopted,unlit production line
+raw/T-BX-2/T-BX-2_s04_bgX_p7.jpg,T-BX-2,top,T-BX,2,4,X,7,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-BX-2/T-BX-2_s04_bgX_p8.jpg,T-BX-2,top,T-BX,2,4,X,8,test,2026-11-26T23:42:29,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p1.jpg,T-WS-2,top,T-WS,2,5,X,1,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p2.jpg,T-WS-2,top,T-WS,2,5,X,2,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p3.jpg,T-WS-2,top,T-WS,2,5,X,3,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p4.jpg,T-WS-2,top,T-WS,2,5,X,4,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p5.jpg,T-WS-2,top,T-WS,2,5,X,5,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p6.jpg,T-WS-2,top,T-WS,2,5,X,6,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p7.jpg,T-WS-2,top,T-WS,2,5,X,7,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line
+raw/T-WS-2/T-WS-2_s05_bgX_p8.jpg,T-WS-2,top,T-WS,2,5,X,8,test,2026-11-26T23:42:30,77,65,5200,0,adopted,unlit production line

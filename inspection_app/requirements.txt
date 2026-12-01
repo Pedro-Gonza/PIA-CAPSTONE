@@ -1,0 +1,6 @@
+# AI Vision Inspector - runtime libraries (Python 3.10 - 3.13, 64-bit)
+numpy>=1.24,<3
+opencv-python-headless>=4.8
+pillow>=10.0
+pyserial>=3.5
+onnxruntime>=1.16

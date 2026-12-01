@@ -1,0 +1,269 @@
+[
+ {
+  "citation_key": "czimmermann2020survey",
+  "title": "Visual-Based Defect Detection and Classification Approaches for Industrial Applications---A Survey",
+  "authors": [
+   "Czimmermann, Tam{\\'a}s",
+   "Ciuti, Gastone",
+   "Milazzo, Mario",
+   "Chiurazzi, Marcello",
+   "Roccella, Stefano",
+   "Oddo, Calogero Maria",
+   "Dario, Paolo"
+  ],
+  "year": 2020,
+  "venue": "Sensors",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "bergmann2019mvtec",
+  "title": "MVTec AD -- A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection",
+  "authors": [
+   "Bergmann, Paul",
+   "Fauser, Michael",
+   "Sattlegger, David",
+   "Steger, Carsten"
+  ],
+  "year": 2019,
+  "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "roth2022patchcore",
+  "title": "Towards Total Recall in Industrial Anomaly Detection",
+  "authors": [
+   "Roth, Karsten",
+   "Pemula, Latha",
+   "Zepeda, Joaquin",
+   "Sch{\\\"o}lkopf, Bernhard",
+   "Brox, Thomas",
+   "Gehler, Peter"
+  ],
+  "year": 2022,
+  "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "tan2019efficientnet",
+  "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+  "authors": [
+   "Tan, Mingxing",
+   "Le, Quoc V."
+  ],
+  "year": 2019,
+  "venue": "Proceedings of the 36th International Conference on Machine Learning (ICML)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "he2016resnet",
+  "title": "Deep Residual Learning for Image Recognition",
+  "authors": [
+   "He, Kaiming",
+   "Zhang, Xiangyu",
+   "Ren, Shaoqing",
+   "Sun, Jian"
+  ],
+  "year": 2016,
+  "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "howard2019mobilenetv3",
+  "title": "Searching for MobileNetV3",
+  "authors": [
+   "Howard, Andrew",
+   "Sandler, Mark",
+   "Chu, Grace",
+   "Chen, Liang-Chieh",
+   "Chen, Bo",
+   "Tan, Mingxing",
+   "Wang, Weijun",
+   "Zhu, Yukun",
+   "Pang, Ruoming",
+   "Vasudevan, Vijay",
+   "Le, Quoc V.",
+   "Adam, Hartwig"
+  ],
+  "year": 2019,
+  "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "redmon2016yolo",
+  "title": "You Only Look Once: Unified, Real-Time Object Detection",
+  "authors": [
+   "Redmon, Joseph",
+   "Divvala, Santosh",
+   "Girshick, Ross",
+   "Farhadi, Ali"
+  ],
+  "year": 2016,
+  "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "jocher2023yolov8",
+  "title": "Ultralytics YOLOv8",
+  "authors": [
+   "Jocher, Glenn",
+   "Chaurasia, Ayush",
+   "Qiu, Jing"
+  ],
+  "year": 2023,
+  "venue": "\\url{https://github.com/ultralytics/ultralytics",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "deng2009imagenet",
+  "title": "ImageNet: A Large-Scale Hierarchical Image Database",
+  "authors": [
+   "Deng, Jia",
+   "Dong, Wei",
+   "Socher, Richard",
+   "Li, Li-Jia",
+   "Li, Kai",
+   "Fei-Fei, Li"
+  ],
+  "year": 2009,
+  "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "pan2010transfer",
+  "title": "A Survey on Transfer Learning",
+  "authors": [
+   "Pan, Sinno Jialin",
+   "Yang, Qiang"
+  ],
+  "year": 2010,
+  "venue": "IEEE Transactions on Knowledge and Data Engineering",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "su2015mvcnn",
+  "title": "Multi-view Convolutional Neural Networks for 3D Shape Recognition",
+  "authors": [
+   "Su, Hang",
+   "Maji, Subhransu",
+   "Kalogerakis, Evangelos",
+   "Learned-Miller, Erik"
+  ],
+  "year": 2015,
+  "venue": "Proceedings of the IEEE International Conference on Computer Vision (ICCV)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "zhou2016cam",
+  "title": "Learning Deep Features for Discriminative Localization",
+  "authors": [
+   "Zhou, Bolei",
+   "Khosla, Aditya",
+   "Lapedriza, Agata",
+   "Oliva, Aude",
+   "Torralba, Antonio"
+  ],
+  "year": 2016,
+  "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "loshchilov2019adamw",
+  "title": "Decoupled Weight Decay Regularization",
+  "authors": [
+   "Loshchilov, Ilya",
+   "Hutter, Frank"
+  ],
+  "year": 2019,
+  "venue": "International Conference on Learning Representations (ICLR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "szegedy2016inception",
+  "title": "Rethinking the Inception Architecture for Computer Vision",
+  "authors": [
+   "Szegedy, Christian",
+   "Vanhoucke, Vincent",
+   "Ioffe, Sergey",
+   "Shlens, Jon",
+   "Wojna, Zbigniew"
+  ],
+  "year": 2016,
+  "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "shi2016edge",
+  "title": "Edge Computing: Vision and Challenges",
+  "authors": [
+   "Shi, Weisong",
+   "Cao, Jie",
+   "Zhang, Quan",
+   "Li, Youhuizi",
+   "Xu, Lanyu"
+  ],
+  "year": 2016,
+  "venue": "IEEE Internet of Things Journal",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "wilson1927",
+  "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+  "authors": [
+   "Wilson, Edwin B."
+  ],
+  "year": 1927,
+  "venue": "Journal of the American Statistical Association",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "wightman2019timm",
+  "title": "PyTorch Image Models",
+  "authors": [
+   "Wightman, Ross"
+  ],
+  "year": 2019,
+  "venue": "\\url{https://github.com/huggingface/pytorch-image-models",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "onnxruntime",
+  "title": "ONNX Runtime",
+  "authors": [
+   "ONNX Runtime developers"
+  ],
+  "year": 2021,
+  "venue": "\\url{https://onnxruntime.ai",
+  "abstract": "",
+  "tags": []
+ },
+ {
+  "citation_key": "chandola2009anomaly",
+  "title": "Anomaly Detection: A Survey",
+  "authors": [
+   "Chandola, Varun",
+   "Banerjee, Arindam",
+   "Kumar, Vipin"
+  ],
+  "year": 2009,
+  "venue": "ACM Computing Surveys",
+  "abstract": "",
+  "tags": []
+ }
+]

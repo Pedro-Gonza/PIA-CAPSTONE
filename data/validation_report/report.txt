@@ -1,0 +1,20 @@
+Validation of 2592 photos   (50 s)
+
+
+===== ERRORS (fix before training): 0 =====
+
+===== WARNINGS (look at flagged_*.jpg): 11 =====
+-- background: 3
+   B-WC-1_s17_bgX: looks like bgC (8/8 views), labelled bgX
+   M-WC-1_s17_bgX: looks like bgC (8/8 views), labelled bgX
+   T-WC-1_s08_bgX: looks like bgC (8/8 views), labelled bgX
+-- piece: 5
+   raw/B-OK-3/B-OK-3_s06_bgP_p3.jpg: only 2866 piece pixels (typical 32791) - empty plate or piece outside the plate?
+   raw/B-OK-4/B-OK-4_s07_bgP_p3.jpg: only 2675 piece pixels (typical 32791) - empty plate or piece outside the plate?
+   raw/B-SW-2/B-SW-2_s08_bgP_p3.jpg: only 2089 piece pixels (typical 32791) - empty plate or piece outside the plate?
+   raw/B-SW-2/B-SW-2_s08_bgP_p4.jpg: only 3005 piece pixels (typical 32791) - empty plate or piece outside the plate?
+   raw/T-DW-1/T-DW-1_s06_bgB_p1.jpg: only 8422 piece pixels (typical 33977) - empty plate or piece outside the plate?
+-- session: 3
+   B-OK-1_s11_bgG: timestamps not in position order
+   B-SW-1_s04_bgP: timestamps not in position order
+   T-BX-2_s05_bgX: timestamps not in position order

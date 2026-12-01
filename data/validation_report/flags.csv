@@ -1,0 +1,12 @@
+severity,file_or_session,check,detail
+WARN,B-WC-1_s17_bgX,background,"looks like bgC (8/8 views), labelled bgX"
+WARN,M-WC-1_s17_bgX,background,"looks like bgC (8/8 views), labelled bgX"
+WARN,T-WC-1_s08_bgX,background,"looks like bgC (8/8 views), labelled bgX"
+WARN,raw/B-OK-3/B-OK-3_s06_bgP_p3.jpg,piece,only 2866 piece pixels (typical 32791) - empty plate or piece outside the plate?
+WARN,raw/B-OK-4/B-OK-4_s07_bgP_p3.jpg,piece,only 2675 piece pixels (typical 32791) - empty plate or piece outside the plate?
+WARN,raw/B-SW-2/B-SW-2_s08_bgP_p3.jpg,piece,only 2089 piece pixels (typical 32791) - empty plate or piece outside the plate?
+WARN,raw/B-SW-2/B-SW-2_s08_bgP_p4.jpg,piece,only 3005 piece pixels (typical 32791) - empty plate or piece outside the plate?
+WARN,raw/T-DW-1/T-DW-1_s06_bgB_p1.jpg,piece,only 8422 piece pixels (typical 33977) - empty plate or piece outside the plate?
+WARN,B-OK-1_s11_bgG,session,timestamps not in position order
+WARN,B-SW-1_s04_bgP,session,timestamps not in position order
+WARN,T-BX-2_s05_bgX,session,timestamps not in position order

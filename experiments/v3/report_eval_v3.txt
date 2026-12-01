@@ -1,0 +1,53 @@
+model: work_v3\deploy_v3\inspection_v3.onnx
+data: dataset
+hold-out backgrounds: ['X']
+
+===== TEST - ALL test images: 99 inspections =====
+fully correct (shape + colour) 95/99 (96%)
+shape correct                  99/99 (100%)    single views: 100%
+good/defective right           98/99 (99%)
+wrong colour: caught 3/3, false alarms 4/96
+PIECE TYPE (cobot)             99/99 correct, lowest piece confidence 18.9% (NP|s08|X), below the 90% safety gate: 6
+  wrong-colour pieces: piece type 3/3 correct, lowest piece confidence 90.0% (B-WC-2|s02|X)
+  single views with the wrong piece type: 3/792
+fully correct by condition:  C/default: 28/28   P/off: 27/27   P/on: 28/28   X/default: 3/3   X/on: 9/13
+shape confusion (rows = truth, columns = predicted):
+         B-DC  B-NP  B-OK  B-SW  M-BS  M-FS  M-NS  M-OK    NP  T-BX  T-DW  T-OK  T-WS
+  B-DC     10     0     0     0     0     0     0     0     0     0     0     0     0
+  B-NP      0    10     0     0     0     0     0     0     0     0     0     0     0
+  B-OK      0     0    11     0     0     0     0     0     0     0     0     0     0
+  B-SW      0     0     0    10     0     0     0     0     0     0     0     0     0
+  M-BS      0     0     0     0    10     0     0     0     0     0     0     0     0
+  M-FS      0     0     0     0     0    10     0     0     0     0     0     0     0
+  M-NS      0     0     0     0     0     0    10     0     0     0     0     0     0
+  M-OK      0     0     0     0     0     0     0    11     0     0     0     0     0
+  NP        0     0     0     0     0     0     0     0     1     0     0     0     0
+  T-BX      0     0     0     0     0     0     0     0     0     3     0     0     0
+  T-DW      0     0     0     0     0     0     0     0     0     0     4     0     0
+  T-OK      0     0     0     0     0     0     0     0     0     0     0     5     0
+  T-WS      0     0     0     0     0     0     0     0     0     0     0     0     4
+
+WRONG inspections: 4
+  WRONG     M-BS-2|s11|X           on      truth M-BS  -> predicted M-BS + wrong colour  (variant 89%, piece 92%, colour 0.67, 0/8 views wrong)
+  WRONG     M-FS-2|s10|X           on      truth M-FS  -> predicted M-FS + wrong colour  (variant 82%, piece 87%, colour 0.68, 0/8 views wrong)
+  WRONG     M-NS-2|s11|X           on      truth M-NS  -> predicted M-NS + wrong colour  (variant 91%, piece 92%, colour 0.69, 0/8 views wrong)
+  WRONG     M-OK-4|s12|X           on      truth M-OK  -> predicted M-OK + wrong colour  (variant 93%, piece 95%, colour 0.69, 0/8 views wrong)
+PIECE TYPE wrong or below the 90% gate: 6
+  PIECE     B-NP-2|s11|X           on      truth base   -> predicted base  (piece 89.1%, 0/8 views wrong piece)
+  PIECE     B-OK-4|s11|X           on      truth base   -> predicted base  (piece 84.8%, 0/8 views wrong piece)
+  PIECE     M-FS-2|s10|X           on      truth middle -> predicted middle  (piece 86.6%, 0/8 views wrong piece)
+  PIECE     NP|s08|X               default truth none   -> predicted none  (piece 18.9%, 3/8 views wrong piece)
+  PIECE     T-DW-2|s01|C           default truth top    -> predicted top  (piece 89.9%, 0/8 views wrong piece)
+  PIECE     T-DW-2|s05|X           on      truth top    -> predicted top  (piece 82.2%, 0/8 views wrong piece)
+Correct but UNCERTAIN (variant confidence < 60%): 1
+  UNCERTAIN NP|s08|X               default truth NP    -> predicted NP  (variant 19%, piece 19%, 3/8 views wrong)
+
+===== TEST - hold-out backgrounds only: 16 inspections =====
+fully correct (shape + colour) 12/16 (75%)
+shape correct                  16/16 (100%)
+good/defective right           15/16 (94%)
+wrong colour: caught 3/3, false alarms 4/13
+PIECE TYPE (cobot)             16/16 correct, lowest piece confidence 18.9% (NP|s08|X), below the 90% safety gate: 5
+  wrong-colour pieces: piece type 3/3 correct, lowest piece confidence 90.0% (B-WC-2|s02|X)
+  single views with the wrong piece type: 3/128
+fully correct by condition:  X/default: 3/3   X/on: 9/13

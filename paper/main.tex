@@ -1,0 +1,456 @@
+% Informe final (formato paper) - Capstone PIA
+% Base: plantilla CVPR 2025 incluida en paper-orchestra-local (templates/cvpr2025)
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\usepackage{microtype}
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+% Español sin babel-spanish (no disponible en todas las instalaciones)
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\contentsname}{Contenido}
+\renewcommand*{\backrefalt}[4]{\ifcase #1 \or {\footnotesize Citado en p.~#2.}\else {\footnotesize Citado en pp.~#2.}\fi}
+\newcommand{\pendiente}[1]{\textbf{\color{red}[PENDIENTE: #1]}}
+
+\def\paperID{PIA-CAPSTONE}
+\def\confName{Capstone PIA}
+\def\confYear{2026}
+
+\title{Inspección de calidad multivista con aprendizaje profundo en el borde\\para una línea de ensamblaje robotizada a escala}
+
+\author{
+Pedro González \qquad Andrés Domínguez \qquad Daniel Suazo\\
+Universidad Galileo \textperiodcentered{} ERI, Laboratorio de Electrónica y Robótica Industrial\\
+{\tt\small https://github.com/Pedro-Gonza/PIA-CAPSTONE}
+}
+
+\begin{document}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+Presentamos un sistema de inspección visual de calidad para piezas impresas en 3D, integrado en una celda de
+ensamblaje de escritorio con un PLC Schneider TM221 y un cobot Dobot Magician E6. Una tornamesa toma 8 vistas de cada
+pieza. Un clasificador EfficientNet-B0, ajustado por transferencia de aprendizaje, promedia las 8 vistas para
+decidir el tipo de pieza y su variante entre 12 variantes de forma, 9 de ellas con defecto, más la clase
+``plato vacío''. Un detector de anomalías de color, basado en $k$ vecinos más cercanos sobre histogramas y ajustado
+solo con piezas de color correcto, detecta filamento del color equivocado. Un detector YOLOv8n indica al operador
+dónde está la pieza o el defecto. Construimos y publicamos un dataset propio de 2\,592 imágenes (324 inspecciones,
+37 piezas físicas, 5 fondos) y evaluamos sobre piezas físicas que nunca se usaron en el entrenamiento. En 98
+inspecciones de prueba, el sistema identifica la variante de forma en el 100\,\% de los casos. La decisión
+bueno/defectuoso alcanza un recall de 100\,\% y una precisión de 98.7\,\%. EfficientNet-B0, ResNet-18 y
+MobileNetV3 empatan en exactitud; EfficientNet-B0 produce menos casos de baja confianza. La inferencia corre en una
+PC de 2012 sin GPU, en $\approx$1.2\,s por pieza. En dos pruebas en la línea real, 47 de 47 piezas se clasificaron
+correctamente sin intervención del operador.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introducción}
+\label{sec:intro}
+
+La inspección de calidad separa las piezas defectuosas antes de que avancen en la línea de ensamblaje. Hecha a mano,
+depende del criterio, del cansancio y de la atención del inspector, y es difícil de medir y de
+repetir~\cite{czimmermann2020survey}. La visión por computadora con aprendizaje profundo permite automatizarla, pero
+en un proyecto pequeño, con un dataset propio y sin infraestructura de cómputo, aparecen tres problemas prácticos.
+El primero es el sobreajuste: el modelo puede aprender el fondo, la iluminación o la copia física de la pieza en
+lugar del defecto. El segundo es que algunos defectos solo se ven desde ciertos ángulos. El tercero es que la
+decisión debe llegar a tiempo a un PLC y a un robot sin arriesgar la celda.
+
+Este trabajo presenta \emph{VisionQC-3D}, un sistema completo que aborda esos tres problemas sobre un producto de
+prueba: un carrito de tres piezas (\emph{Top}, \emph{Middle} y \emph{Base}) impreso en 3D, con tres defectos de
+forma diseñados por pieza y un defecto de color. Nuestras contribuciones son:
+\begin{enumerate}
+  \item Un \textbf{dataset propio y publicado} de 2\,592 imágenes en sesiones de 8 vistas, con un protocolo de
+  captura controlado y una división de entrenamiento y prueba \textbf{por pieza física}.
+  \item Un \textbf{pipeline de inspección multivista} que separa la forma del color. Un clasificador entrenado para
+  ignorar el color decide la forma, y un detector de anomalías ajustado solo con piezas buenas decide el color.
+  \item Una \textbf{evaluación con experimentos progresivos} (v1$\rightarrow$v4), una comparación de tres
+  arquitecturas, intervalos de confianza y un análisis de errores.
+  \item La \textbf{integración en una celda real} (PLC, cobot, banda y tornamesa), con inferencia en CPU en el borde,
+  supervisión humana para los casos dudosos y una prueba de extremo a extremo.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Trabajo relacionado}
+\label{sec:related_work}
+
+\textbf{Inspección visual industrial.} Czimmermann \etal~\cite{czimmermann2020survey} revisan los enfoques de
+detección y clasificación de defectos, desde los métodos estadísticos y estructurales hasta los clasificadores
+supervisados y el aprendizaje profundo. Señalan que una aplicación industrial necesita definir primero un estándar
+de calidad y una base de datos bien estructurada de los defectos posibles. Nuestro dataset sigue esa idea: cada
+defecto se diseña y se imprime a propósito.
+
+\textbf{Clasificación con transferencia de aprendizaje.} Ajustar redes preentrenadas en
+ImageNet~\cite{deng2009imagenet} es la práctica habitual cuando el dataset es pequeño~\cite{pan2010transfer}.
+Comparamos tres familias: ResNet~\cite{he2016resnet}, EfficientNet~\cite{tan2019efficientnet} y
+MobileNetV3~\cite{howard2019mobilenetv3}, que se diseñó para hardware con recursos limitados. Para reconocer un
+objeto desde varias vistas, MVCNN~\cite{su2015mvcnn} combina descriptores de varias imágenes. Nosotros usamos la
+versión más simple de esa idea: promediamos las probabilidades de las vistas.
+
+\textbf{Detección de anomalías.} Cuando los defectos son escasos o desconocidos, se modela solo lo
+normal~\cite{chandola2009anomaly}. MVTec AD~\cite{bergmann2019mvtec} estableció un banco de pruebas industrial para
+este problema, y PatchCore~\cite{roth2022patchcore} alcanza un AUROC de imagen de hasta 99.6\,\% en ese banco,
+comparando parches de una red preentrenada con una memoria de parches normales mediante vecinos más cercanos.
+Nuestro detector de color sigue el mismo principio de vecinos más cercanos sobre ejemplos normales, pero con un
+descriptor de color barato y explicable.
+
+\textbf{Detección de objetos.} YOLO~\cite{redmon2016yolo} formula la detección como una regresión en una sola
+pasada. Usamos la implementación YOLOv8 de Ultralytics~\cite{jocher2023yolov8} solo para localizar.
+
+\textbf{IA en el borde.} Procesar los datos cerca de donde se generan reduce la latencia y la dependencia de la
+red~\cite{shi2016edge}. Exportamos los modelos a ONNX y los ejecutamos con ONNX Runtime~\cite{onnxruntime} en la CPU
+de la estación.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Sistema y datos}
+\label{sec:system}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_celda.jpg}
+  \caption{Celda de inspección. De izquierda a derecha: interfaz del operador, estación con tornamesa, cámara y
+  luz, cobot Dobot Magician E6, banda transportadora y, al fondo, el tablero con el PLC TM221.}
+  \label{fig:celda}
+\end{figure}
+
+\subsection{Celda}
+La celda (\cref{fig:celda}) tiene una banda con sensor de presencia, un cobot Dobot Magician E6 programado en Lua, un
+PLC Schneider TM221CE24T que coordina la celda, y una estación de inspección. La estación consiste en un plato
+magenta sobre una tornamesa (ESP32, servo de rotación continua y sensor IR de posición inicial), 9 LEDs blancos
+controlados por otra ESP32 y una cámara Logitech C920 a $1920\times1080$, con exposición, foco y balance de blancos
+fijos. Una PC de escritorio (Intel Core i7-3770, 13\,GB, sin GPU) ejecuta la interfaz del operador y los modelos, y
+se comunica con el PLC por Modbus TCP. La PC nunca le da órdenes directas al cobot. Pide permiso al PLC para girar la
+mesa y le entrega el resultado con un número de secuencia, y el PLC decide el destino de la pieza.
+
+\subsection{Piezas y defectos}
+Cada pieza del carrito tiene una versión correcta (\texttt{-OK}) y tres defectos de forma, uno de cada familia: un
+elemento faltante, uno fusionado o deformado y una forma alterada. Para \emph{Top} son: sin parabrisas (T-WS), sin
+ventanas de puertas (T-DW) y carrocería en forma de caja (T-BX). Para \emph{Middle}: sin asientos (M-NS), asientos
+fusionados (M-FS) y asientos en bloque (M-BS). Para \emph{Base}: sin conectores (B-NP), ruedas cuadradas (B-SW) y
+contorno deformado (B-DC). El defecto de color (\texttt{-WC}) es la pieza correcta impresa en verde, en lugar de
+morado (Top), amarillo (Middle) o negro (Base). Con la clase \emph{NP} (plato vacío) suman 13 clases de forma
+(\cref{fig:piezas}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_piezas.jpg}\\[2pt]
+  \includegraphics[width=\linewidth]{figures/fig_vistas.jpg}
+  \caption{Arriba: una vista recortada de cuatro piezas de prueba en el fondo de producción. Abajo: las 8 vistas de
+  una inspección (M-FS). La fusión de los asientos delanteros no es igual de visible desde todos los ángulos.}
+  \label{fig:piezas}
+\end{figure}
+
+\subsection{Dataset y protocolo de captura}
+Una sesión de captura es una inspección: 8 fotos a 0\textdegree{}, 45\textdegree{}, …, 315\textdegree{}. Se capturaron \textbf{2\,592 imágenes en 324
+sesiones} de 37 piezas físicas, con 1 a 4 copias por variante. Se usaron 5 fondos: mesa gris (G), mesa negra (B),
+cartón (C), papel blanco alrededor de la tornamesa (P) y mesa gris con objetos alrededor, igual que la línea de
+producción (X). También se variaron la luz (encendida o apagada) y la posición de la pieza en el plato (tres
+desplazamientos, salvo en \emph{Top}, que por su tamaño no los admite). Los ajustes de la cámara se guardan en cada
+foto. Un validador automático revisó todas las imágenes: no encontró errores y señaló 11 advertencias. Se excluyeron
+128 fotos tomadas sin luz en la línea de producción. El dataset está publicado en
+Kaggle\footnote{\url{https://www.kaggle.com/datasets/prmerida/3d-printed-car-assembly-mock-up-parts}}, junto con
+las etiquetas de cajas (1\,730 fotos, 2\,672 cajas, corregidas a mano en makesense.ai).
+
+\textbf{División por pieza física.} Para cada variante, una copia física completa se reserva como prueba y nunca se usa
+para entrenar, para elegir hiperparámetros ni para calibrar umbrales. El conjunto de validación es el 15\,\% de las
+sesiones de las piezas de entrenamiento y solo sirve para el \emph{early stopping}. El modelo final usó 193
+sesiones de entrenamiento, 33 de validación y 98 de prueba (784 imágenes). Esta división impide que el modelo
+memorice una copia física concreta, que es el riesgo principal de sobreajuste en un dataset pequeño.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Método}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 5mm,
+  box/.style={draw=black!55, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt, fill=white, minimum height=9mm},
+  key/.style={box, fill=cvprblue!12, draw=cvprblue},
+  dec/.style={box, fill=black!5},
+  arr/.style={-{Stealth[length=2mm]}, black!70, thick}]
+  \node[box] (cap) {8 fotos\\$1920\times1080$\\(una cada 45\textdegree{})};
+  \node[box, right=of cap] (pre) {Recorte fijo (ROI)\\resize $480\times352$\\normalización};
+  \node[key, right=of pre] (cnn) {EfficientNet-B0\\(ONNX, CPU)\\lote de 8 vistas};
+  \node[box, right=of cnn] (agg) {softmax por vista\\$\rightarrow$ promedio\\(ec.~\ref{eq:agg})};
+  \node[box, right=of agg] (typ) {tipo de pieza\\$\rightarrow$ variante\\(ec.~\ref{eq:type})};
+  \node[dec, right=of typ] (ver) {Veredicto\\PASS / REJECT\\o REVISIÓN};
+  \node[box, right=of ver] (plc) {PLC TM221\\(Modbus TCP)\\$\rightarrow$ cobot};
+  \node[box, above=5mm of cnn, xshift=14mm, minimum height=6mm] (yolo) {YOLOv8n: cajas para el operador (no decide)};
+  \node[key, below=5mm of agg, xshift=-6mm] (col) {Color: histograma de la pieza, $k$-NN a referencias buenas, mediana de 8 vistas (ec.~\ref{eq:col})};
+  \draw[arr] (cap) -- (pre); \draw[arr] (pre) -- (cnn); \draw[arr] (cnn) -- (agg); \draw[arr] (agg) -- (typ); \draw[arr] (typ) -- (ver); \draw[arr] (ver) -- (plc);
+  \draw[arr] (cap.south) |- (col.west);
+  \draw[arr] (col.east) -| (ver.south);
+  \draw[arr, dashed] (cnn.north) -- (cnn.north |- yolo.south);
+\end{tikzpicture}
+\caption{Pipeline de una inspección. El clasificador decide la forma, y el detector de anomalías de color, ajustado
+solo con piezas buenas, decide el color. YOLOv8n se muestra al operador pero no interviene en la decisión. Si la
+confianza del tipo de pieza es baja o la IA cree que el plato está vacío, decide el operador.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Preprocesamiento y aumento de datos}
+Cada foto se recorta a una región fija de $1251\times917$ píxeles alrededor del plato (calculada automáticamente
+sobre 25 fotos por fondo), se escala a $480\times352$ y se normaliza con la media y la desviación estándar de
+ImageNet. Durante el entrenamiento se aplican rotaciones de $\pm5^\circ$, escala de 0.9 a 1.1, traslaciones de
+$\pm5\,\%$, espejo horizontal, desenfoque y ruido. También se aplica un aumento de color \emph{fuerte}: rotación de
+tono aleatoria, curvas tonales aleatorias de saturación y brillo, y escala de grises. Con este aumento, el color no
+aporta información sobre la clase y la red tiene que reconocer la variante por su forma.
+
+\subsection{Clasificador multivista}
+Se ajusta EfficientNet-B0~\cite{tan2019efficientnet,wightman2019timm} preentrenada en ImageNet, con una cabeza nueva
+de 13 clases. Se usa AdamW~\cite{loshchilov2019adamw} (tasa de aprendizaje $3\cdot10^{-4}$, \emph{weight decay}
+$10^{-4}$), calentamiento lineal de una época seguido de una curva coseno, entropía cruzada con
+\emph{label smoothing} de 0.1~\cite{szegedy2016inception} y lotes de 16 con muestreo balanceado por clase. El
+entrenamiento dura como máximo 40 épocas, con \emph{early stopping} (paciencia de 8) sobre la pérdida de validación;
+el mejor modelo se obtuvo en la época 13. En la inferencia, si $p_v\in\Delta^{13}$ es la salida softmax de la vista
+$v$, la inspección usa
+\begin{equation}
+  \bar p = \frac{1}{8}\sum_{v=1}^{8} p_v .
+  \label{eq:agg}
+\end{equation}
+El tipo de pieza se decide primero, porque fija la altura de agarre del cobot:
+\begin{equation}
+  t^\star = \arg\max_{t\in\{\text{top},\text{middle},\text{base},\text{vacío}\}} \sum_{c\in\mathcal C_t} \bar p_c ,
+  \qquad \hat c = \arg\max_{c\in\mathcal C_{t^\star}} \bar p_c ,
+  \label{eq:type}
+\end{equation}
+donde $\mathcal C_t$ son las variantes del tipo $t$. Así, una duda entre dos defectos de la misma pieza no cambia el
+tipo de pieza que recibe el cobot. El modelo se exporta a ONNX con una segunda salida de mapas de activación de
+clase~\cite{zhou2016cam}.
+
+\subsection{Detección de anomalías de color}
+En cada vista se segmenta el plato magenta. Los píxeles no magenta dentro del plato pertenecen a la pieza, y con
+ellos se calcula un histograma de color $f_v$. Sea $\mathcal R_t$ un conjunto de hasta 400 histogramas de referencia
+de piezas de entrenamiento \emph{de color correcto} del tipo $t$. La puntuación de color de la inspección es
+\begin{equation}
+  s = \operatorname{mediana}_{v}\; \frac{1}{k}\sum_{r\in \mathrm{NN}_k(f_v,\mathcal R_t)} d(f_v,r), \qquad k=5,
+  \label{eq:col}
+\end{equation}
+y la pieza tiene color incorrecto si $s>\tau_t$. El umbral es $\tau_t=\max(0.25,\;1.5\cdot P_{99})$, donde
+$P_{99}$ es el percentil 99 de las puntuaciones de las piezas de entrenamiento, calculadas dejando fuera la propia
+sesión. Los umbrales resultantes son 0.387 para Top, 0.417 para Middle y 0.250 para Base. Las piezas verdes nunca se
+usan para ajustar el detector, solo para medirlo. Por eso es un detector de novedad de una clase: también marcaría
+un color que nunca se imprimió.
+
+\subsection{Localización con YOLOv8n}
+YOLOv8n~\cite{jocher2023yolov8}, preentrenado en COCO, se ajustó sobre la misma región recortada (640\,px, hasta
+150 épocas, paciencia de 30) con las cajas corregidas a mano, usando como validación el 20\,\% de las sesiones. Sus
+cajas solo se muestran al operador y nunca deciden.
+
+\subsection{Reglas de decisión e integración}
+La pieza se rechaza si la variante tiene un defecto de forma o si el color es incorrecto. Si la confianza del tipo
+de pieza es menor que 70\,\%, decide el operador. Además, el PLC compara el tipo recibido con la altura que midió en
+la banda y activa una alarma si no coinciden. La clase ``vacío'' nunca se acepta de forma automática: el operador la
+confirma tres veces, porque si fuera un error el cobot colocaría otra pieza encima. El resultado se envía al PLC solo
+después de que la tornamesa confirma que regresó a su posición inicial. Un \emph{heartbeat} de 4\,Hz alimenta un
+\emph{watchdog} de 2\,s en el PLC.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Experimentos}
+\label{sec:experiments}
+
+\subsection{Protocolo y métricas}
+La unidad de evaluación es la \emph{inspección} (8 vistas), porque así decide el sistema; también se reporta la
+exactitud por vista. Medimos la exactitud de la variante y del tipo de pieza, y para la decisión
+bueno/defectuoso, la precisión, el recall y el F1, con ``defectuoso'' como clase positiva. Además medimos las
+detecciones y las falsas alarmas del detector de color, el mAP del detector de cajas y la latencia. Con 98
+inspecciones, los intervalos de confianza son amplios; reportamos intervalos de Wilson al 95\,\%~\cite{wilson1927}.
+
+\subsection{Evolución del protocolo y del modelo}
+\Cref{tab:evol} resume cuatro iteraciones. La v1 obtuvo 100\,\% en su conjunto de prueba, pero ese resultado era
+optimista. Todas sus imágenes tenían un solo fondo, cada tipo de pieza se fotografió en su propio bloque y la cámara
+estaba en modo automático, así que el modelo podía reconocer cada tipo por su brillo y no por su forma. La v2 corrigió
+el protocolo: cámara bloqueada, cuatro fondos, división por pieza física y detector de color. Su exactitud por vista
+fue 98\,\% y la de la inspección multivista, 100\,\%. Esta comparación funciona como \emph{baseline} de una sola
+vista. La v3 añadió la clase ``vacío'' y una prueba más dura: excluir del entrenamiento el fondo de producción X.
+La forma siguió en 100\,\%, pero la decisión completa bajó a 75\,\% en ese fondo (12 de 16 inspecciones), por
+falsas alarmas de color. La v4 incorporó sesiones en el fondo X de las piezas de entrenamiento y recalibró los
+umbrales. Con eso, los casos bajo el umbral de confianza del 90\,\% bajaron de 6 a 2 y las falsas alarmas de color,
+de 4 a 3.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & v1 & v2 & v3 & \textbf{v4} \\
+\midrule
+Clases & 9 & 12 & 13 & 13 \\
+Fondos en entrenamiento & 1 & 4 & 4 (sin X) & 4 + X \\
+Inspecciones de prueba & 27 & 110 & 99 & 98 \\
+Forma correcta & 100\,\% & 100\,\% & 100\,\% & \textbf{100\,\%} \\
+Forma, por vista & -- & 98\,\% & 98--100\,\% & \textbf{100\,\%} \\
+Bueno/defectuoso & 100\,\% & 100\,\% & 99\,\% & \textbf{99\,\%} \\
+Totalmente correcta & 100\,\% & 100\,\% & 96\,\% & \textbf{97\,\%} \\
+Color: detecc. / falsas al. & -- & 27/27 \textperiodcentered{} 0/83 & 3/3 \textperiodcentered{} 4/96 & \textbf{3/3 \textperiodcentered{} 3/95} \\
+Bajo 90\,\% de confianza & -- & 18 & 6 & \textbf{2} \\
+\bottomrule
+\end{tabular}
+\caption{Evolución del clasificador sobre piezas físicas de prueba. ``Totalmente correcta'' exige forma y color
+correctos. Los conjuntos de prueba cambian entre versiones porque cambió el protocolo.}
+\label{tab:evol}
+\end{table}
+
+\subsection{Comparación de arquitecturas}
+Con el mismo pipeline, los mismos datos y la misma división de la v4, entrenamos ResNet-18 y MobileNetV3-Large
+(\cref{tab:arch}). Las tres arquitecturas empatan en exactitud: 95 de 98 inspecciones totalmente correctas, 98 de 98
+en forma y 97 de 98 en la decisión bueno/defectuoso. El conjunto de prueba no logra separarlas, y eso también es un
+resultado: el problema de la forma queda resuelto con cualquiera de ellas. Elegimos EfficientNet-B0 porque produce
+menos casos de baja confianza que MobileNetV3 (2 contra 9; cada uno detiene al operador), es la única con validación
+perfecta y converge antes. Además, pesa la tercera parte que ResNet-18. MobileNetV3 es 1.4--1.9 veces más rápida
+según el tipo de pieza (\cref{fig:lat}), pero esa diferencia, de menos de 0.6\,s, es irrelevante en un ciclo
+mecánico de unos 59\,s.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{EffNet-B0} & ResNet-18 & MobileNetV3-L \\
+\midrule
+Totalmente correcta (prueba) & 95/98 & 95/98 & 95/98 \\
+Macro-F1 por vista (13 clases) & \textbf{1.000} & \textbf{1.000} & 0.999 \\
+Validación (inspecciones) & \textbf{33/33} & 32/33 & -- \\
+Bajo 90\,\% de confianza & \textbf{2} & \textbf{2} & 9 \\
+Mejor época & 13 & 36 & -- \\
+Tamaño ONNX & 16\,MB & 45\,MB & 17\,MB \\
+Modelo por vista (CPU, 8 hilos) & 66\,ms & 80\,ms & \textbf{21\,ms} \\
+\bottomrule
+\end{tabular}
+\caption{Comparación de arquitecturas (v4). La latencia se midió en la PC de producción (Intel i7-3770, sin GPU).}
+\label{tab:arch}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_latencia.pdf}
+  \caption{Tiempo de una inspección completa (8 vistas: modelo, color y cajas) en la PC de producción, sin GPU.}
+  \label{fig:lat}
+\end{figure}
+
+\subsection{Resultados del modelo final}
+\textbf{Forma.} Las 98 inspecciones de prueba caen en la diagonal de la matriz de confusión (\cref{fig:conf}), y por
+vista fueron 784 de 784. La precisión, el recall y el F1 son 1.00 en cada clase. La confianza media por vista fue de
+92\,\%, y la mínima, de 46\,\%, en una vista que aun así fue correcta. El tipo de pieza fue correcto en 98 de 98 casos,
+con una confianza mínima de 87.4\,\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig_confusion.pdf}
+  \caption{Matriz de confusión de la variante de forma (v4, 98 inspecciones de prueba). Las piezas \texttt{-WC}
+  aparecen en la clase \texttt{-OK} de su tipo, porque su forma es correcta.}
+  \label{fig:conf}
+\end{figure}
+
+\textbf{Decisión bueno/defectuoso.} De 74 inspecciones defectuosas (de forma o de color) y 24 buenas, el sistema
+obtuvo 74 verdaderos positivos, \textbf{ningún falso negativo}, un falso positivo y 23 verdaderos negativos. La
+precisión fue 98.7\,\% (IC\,95\,\%: 92.8--99.8), el recall 100\,\% (95.1--100), el F1 99.3\,\% y la exactitud
+99.0\,\% (94.4--99.8). Ningún defecto pasó como bueno.
+
+\textbf{Color.} El detector encontró las 3 inspecciones de color incorrecto (una por tipo de pieza) con 3 falsas
+alarmas en 95 (3.2\,\%, IC: 1.1--8.9). Las tres falsas alarmas son piezas Middle amarillas en el fondo X con la luz
+encendida. En dos de ellas la pieza tenía además un defecto de forma, así que la decisión fue correcta; la tercera es
+el único falso positivo del sistema. La causa es que el amarillo, bajo esa luz, se aleja de las referencias, de las
+que solo dos sesiones de entrenamiento de Middle se tomaron en el fondo X.
+
+\subsection{Detector de cajas}
+En validación, la mejor época (108) alcanzó una precisión de 0.945, un recall de 0.964, un mAP@50 de \textbf{0.961} y
+un mAP@50-95 de \textbf{0.807} (\cref{fig:yolo}). Por clase, los defectos más difíciles de \emph{localizar} son los
+más difusos: B-DC, con recall de 76\,\% y precisión de 56\,\%, y B-NP, con 92\,\% y 87\,\%. El clasificador, en
+cambio, los \emph{identifica} al 100\,\%. Esto confirma que la decisión debe recaer en el clasificador y no en el
+detector.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_yolo.pdf}
+  \caption{mAP de validación de YOLOv8n por época. El entrenamiento se detuvo en la época 138 por paciencia; se
+  conservó la época 108.}
+  \label{fig:yolo}
+\end{figure}
+
+\subsection{Prueba en la línea real}
+Hicimos una sesión de 64 minutos en modo de producción, con el PLC, el cobot, la banda y la tornamesa reales. De 38
+intentos, \textbf{35 inspecciones se completaron} (11 Top, 12 Middle y 12 Base): 12 PASS y 23 REJECT. Los otros 3
+intentos fallaron por causas de hardware y no del modelo. En dos, el plato no estaba alineado y la ESP32 rechazó el
+inicio, así que no se tomaron fotos. En el tercero, la tornamesa no regresó a su posición inicial; la interfaz no
+envió el resultado, mantuvo bloqueado al cobot y pidió intervención manual. La verdad se tomó del orden en que las
+piezas entraron por la banda (dos de cada variante y piezas buenas adicionales). \textbf{Las 35 decisiones fueron
+correctas} (IC\,95\,\%: 90.1--100), incluidas las 6 piezas verdes, y no hubo ninguna intervención del operador. El
+tiempo medio de la IA fue de 0.88\,s por pieza y el ciclo completo, de 58.9\,s. En las 5 piezas Top con defecto, la
+interfaz mostró además ``color incorrecto''. La decisión y la variante fueron correctas; el error estaba en la
+jerarquía de mensajes de la interfaz y ya se corrigió. Una segunda sesión de 32 minutos, con la interfaz corregida, lo
+verificó. Incluyó un ensamble OK completo y piezas Top: 14 intentos, 12 inspecciones completadas (10 Top) y 2 fallas
+de hardware (plato desalineado y fallo de \emph{homing}). Las 12 decisiones fueron correctas (6 PASS y 6 REJECT:
+2~T-DW, 2~T-BX y 2 Top verdes), y \textbf{ninguna pieza Top con defecto mostró una falsa alarma de color}. Al inicio
+de esa sesión, la interfaz detectó además que el PLC estaba en STOP y bloqueó todo movimiento hasta que volvió a RUN.
+Entre las dos sesiones, el sistema tomó \textbf{47 de 47 decisiones correctas} (IC\,95\,\%: 92.4--100) en 52 intentos,
+y las 5 fallas fueron de hardware.
+
+El operador calificó en línea las cajas de YOLOv8n con confianza $\geq75\,\%$: 311 de 321 fueron correctas
+(96.9\,\%), con los errores concentrados en T-BX. El recuadro de color incorrecto no proviene de YOLO, sino de una
+segmentación clásica por tono. Tiende a quedar corto (las 16 cajas de las piezas verdes) y es la parte de la
+localización que más se puede mejorar.
+
+\subsection{Rendimiento en el borde}
+En la PC de producción (i7-3770 de 2012, 4 núcleos y 8 hilos, sin GPU), el modelo tarda 66\,ms por vista y la
+inspección completa (8 vistas, color y cajas), entre 1.13 y 1.20\,s. En la PC de entrenamiento, el modelo tarda
+18--20\,ms por vista. Como la IA ocupa menos del 2\,\% del ciclo mecánico, la inferencia local en CPU es suficiente.
+No requiere nube, conexión a internet ni GPU. Es IA en el borde en el sentido industrial: cómputo junto a la
+máquina, en hardware genérico.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discusión y limitaciones}
+\label{sec:discussion}
+
+La lección principal del trabajo es metodológica. El 100\,\% de la v1 era un artefacto del protocolo, no del modelo.
+Bloquear la cámara, variar los fondos y separar la prueba por pieza física cambió la pregunta de ``¿reconoce estas
+fotos?'' a ``¿reconoce piezas nuevas?''. La exclusión del fondo X en la v3 mostró que la forma generaliza pero el
+color es sensible a la iluminación, que es justamente lo que falla en producción.
+
+Las limitaciones son claras. (i) El conjunto de prueba es pequeño: una copia física por variante y 3--4
+inspecciones por variante Top, así que los resultados de 97--100\,\% tienen márgenes de unos $\pm5$ puntos. (ii) Hay
+menos datos de Top, porque esa pieza no admite desplazamientos en el plato. (iii) El color tiene un 3\,\% de falsas
+alarmas, concentradas en Middle con la luz de producción. (iv) El clasificador solo conoce los 9 defectos diseñados;
+un defecto de forma nuevo se asignaría a la variante más parecida, mientras que el color sí generaliza por ser un
+detector de anomalías. (v) Si la cámara se mueve, la región de recorte deja de ser válida y hay que recalibrarla.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusiones y trabajo futuro}
+\label{sec:conclusion}
+
+VisionQC-3D identifica la pieza y su variante de forma al 100\,\% sobre piezas físicas nunca vistas, no dejó pasar
+ningún defecto (recall de 100\,\%) y rechazó una sola pieza buena. En la línea real decidió correctamente 47 de 47
+piezas en dos sesiones, sin intervención del operador y con unos 1.2\,s de cómputo por pieza en una PC sin GPU. Separar la forma
+(clasificador supervisado multivista) del color (detector de anomalías de una clase) fue la decisión de diseño más
+útil. Como trabajo futuro proponemos: más referencias de color en el fondo de producción o umbrales por fondo;
+reentrenar con las decisiones del operador que la interfaz ya registra; un detector de anomalías de forma (por
+ejemplo, PatchCore~\cite{roth2022patchcore}) para defectos no diseñados; y ampliar el conjunto de prueba con más
+copias físicas.
+
+\paragraph{Reproducibilidad.} El código, los inventarios, las etiquetas, los reportes de cada experimento, los
+modelos ONNX y las pruebas automatizadas están en el repositorio del proyecto, y las imágenes, en Kaggle.
+
+\paragraph{Contribuciones.} P. González: modelos y experimentos. A. Domínguez: piezas, dataset y supervisión humana.
+D. Suazo: interfaz, integración con el PLC y el cobot, y validación en línea. Los tres trabajaron de forma conjunta en
+todas las etapas.
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+
+\end{document}

@@ -1,0 +1,26 @@
+[
+ {
+  "name": "fig_celda.jpg",
+  "caption": "Celda de inspección: interfaz, estación con tornamesa, cámara y luz, cobot Dobot Magician E6, banda y PLC TM221."
+ },
+ {
+  "name": "fig_piezas.jpg",
+  "caption": "Una vista recortada de cuatro piezas de prueba en el fondo de producción: B-OK, M-FS, T-WS, M-WC."
+ },
+ {
+  "name": "fig_vistas.jpg",
+  "caption": "Las 8 vistas (0° a 315°) de una inspección M-FS."
+ },
+ {
+  "name": "fig_confusion.pdf",
+  "caption": "Matriz de confusión de la variante de forma, v4, 98 inspecciones de prueba: todas en la diagonal."
+ },
+ {
+  "name": "fig_yolo.pdf",
+  "caption": "mAP@50 y mAP@50-95 de validación de YOLOv8n por época; mejor época 108 (0.961 / 0.807)."
+ },
+ {
+  "name": "fig_latencia.pdf",
+  "caption": "Inspección completa (8 vistas) en la PC de producción i7-3770 sin GPU: EfficientNet-B0 1.13/1.20 s, ResNet-18 0.95/1.12 s, MobileNetV3-L 0.60/0.84 s (pieza buena/con defecto)."
+ }
+]
