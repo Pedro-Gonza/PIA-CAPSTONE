@@ -21,6 +21,12 @@ cobot llevar la pieza al almacén o al descarte. Cuando la IA no está segura, *
   <img src="docs/img/celda_vista_general.jpg" width="720" alt="Celda de inspección: cobot, tornamesa, cámara, PLC e interfaz">
 </p>
 
+## Video del proyecto
+
+**▶ [Ver VisionQC-3D en YouTube](https://www.youtube.com/watch?v=t24QFkSbxU8)**: la celda funcionando, de la pieza en la banda al veredicto de la IA (~10 min).
+
+Enlace directo: https://www.youtube.com/watch?v=t24QFkSbxU8
+
 ## Resultados en una tabla
 
 | Qué se midió | Resultado |
